@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satbhai Family — सातभाई | Parbhani, Maharashtra</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1: #0A2218;
+  --g2: #14381F;
+  --g3: #1E5C2F;
+  --g4: #2D7A42;
+  --gold: #C9A84C;
+  --gold2: #E8C97A;
+  --gold3: #F5E4B0;
+  --ivory: #FAFBF5;
+  --paper: #F2F5EE;
+  --text: #1C2B1E;
+  --muted: #6B8070;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;}
+
+.cur{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s;}
+.cur-r{width:28px;height:28px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s;opacity:.5;}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:1000;padding:22px 60px;display:flex;justify-content:space-between;align-items:center;transition:all .4s;}
+nav.s{background:rgba(10,34,24,.96);padding:14px 60px;border-bottom:1px solid rgba(201,168,76,.2);backdrop-filter:blur(10px);}
+.nl{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--gold2);text-decoration:none;letter-spacing:1px;}
+.nl em{font-style:italic;color:#fff;}
+.nr{display:flex;gap:32px;list-style:none;}
+.nr a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:color .3s;}
+.nr a:hover{color:var(--gold2);}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--g1);display:flex;align-items:stretch;position:relative;overflow:hidden;}
+.hero-stripe{position:absolute;top:0;bottom:0;right:0;width:42%;background:linear-gradient(160deg,var(--g2),var(--g3));}
+.hero-stripe::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(201,168,76,.03) 0,rgba(201,168,76,.03) 1px,transparent 1px,transparent 48px),repeating-linear-gradient(90deg,rgba(201,168,76,.03) 0,rgba(201,168,76,.03) 1px,transparent 1px,transparent 48px);}
+.hero-deva{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-family:'Libre Baskerville',serif;font-size:clamp(6rem,12vw,13rem);color:rgba(201,168,76,.12);line-height:1;pointer-events:none;font-style:italic;white-space:nowrap;}
+.hero-body{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:140px 80px 80px;max-width:660px;}
+.h-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold2);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;padding:7px 18px;border-radius:2px;margin-bottom:36px;animation:fL 1s ease both;}
+.h-chip span{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block;}
+.h-title{font-family:'Libre Baskerville',serif;font-size:clamp(3.2rem,6vw,6.5rem);color:#fff;line-height:1.05;margin-bottom:6px;animation:fL 1s .15s ease both;}
+.h-title b{color:var(--gold2);display:block;font-style:italic;}
+.h-sub{font-size:.82rem;letter-spacing:3px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:36px;animation:fL 1s .25s ease both;}
+.h-rule{width:48px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-bottom:28px;animation:fL 1s .3s ease both;}
+.h-desc{font-size:1rem;color:rgba(255,255,255,.45);line-height:1.9;max-width:420px;margin-bottom:44px;animation:fL 1s .4s ease both;}
+.h-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fL 1s .5s ease both;}
+.btn-solid{background:var(--gold);color:var(--g1);padding:13px 34px;border-radius:2px;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all .3s;}
+.btn-solid:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55);padding:13px 28px;border-radius:2px;text-decoration:none;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2);}
+.h-scroll{position:absolute;bottom:40px;left:80px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.2);font-size:.68rem;letter-spacing:3px;text-transform:uppercase;animation:fL 1s .7s ease both;}
+.h-scroll-bar{width:36px;height:1px;background:rgba(255,255,255,.15);position:relative;overflow:hidden;}
+.h-scroll-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:bar 2s ease infinite;}
+@keyframes bar{to{left:200%;}}
+@keyframes fL{from{opacity:0;transform:translateX(-22px);}to{opacity:1;transform:none;}}
+
+/* ABOUT */
+#about{background:var(--paper);padding:110px 0;}
+.about-wrap{max-width:1200px;margin:0 auto;padding:0 60px;}
+.mag-header{display:grid;grid-template-columns:1fr 2px 1fr 2px 1fr;gap:48px;margin-bottom:80px;align-items:start;}
+.mag-col-div{background:linear-gradient(180deg,transparent,var(--gold),transparent);height:200px;align-self:center;}
+.tag{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.tag::before{content:'';width:20px;height:1px;background:var(--gold);}
+.mag-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--g1);line-height:1.2;margin-bottom:16px;}
+.mag-title em{color:var(--g4);font-style:italic;}
+.gold-bar{width:40px;height:2px;background:var(--gold);margin-bottom:20px;}
+.prose{font-size:.95rem;color:#556;line-height:1.9;}
+.scard{background:var(--g1);border-radius:4px;padding:36px 32px;position:relative;overflow:hidden;}
+.scard::after{content:'सातभाई';position:absolute;bottom:-10px;right:-8px;font-family:'Libre Baskerville',serif;font-size:4.5rem;color:rgba(201,168,76,.07);font-weight:700;white-space:nowrap;pointer-events:none;}
+.scard h3{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--gold2);margin-bottom:6px;}
+.scard p{color:rgba(255,255,255,.45);font-size:.82rem;line-height:1.7;margin-bottom:22px;}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sb{background:rgba(255,255,255,.05);border-left:2px solid var(--gold);padding:12px 14px;}
+.sb .n{font-family:'Libre Baskerville',serif;font-size:1.4rem;color:#fff;font-weight:700;}
+.sb .l{font-size:.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.vlist{display:flex;flex-direction:column;}
+.vi{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(30,92,47,.08);}
+.vi:first-child{border-top:1px solid rgba(30,92,47,.08);}
+.vi-ico{width:40px;height:40px;background:var(--g2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.vi h4{font-size:.9rem;font-weight:600;color:var(--g1);margin-bottom:3px;}
+.vi p{font-size:.8rem;color:#778;line-height:1.6;}
+
+/* HISTORY */
+#history{background:var(--g1);padding:110px 0;}
+.hist-wrap{max-width:1200px;margin:0 auto;padding:0 60px;}
+.hist-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;padding-bottom:40px;border-bottom:1px solid rgba(201,168,76,.15);}
+.hist-top .mag-title{color:#fff;}
+.hist-quote{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.35);max-width:380px;line-height:1.7;text-align:right;}
+.hist-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.hcard{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.08);padding:40px 30px;position:relative;overflow:hidden;transition:all .3s;}
+.hcard:hover{background:rgba(201,168,76,.05);border-color:rgba(201,168,76,.25);}
+.hcard-era{position:absolute;top:16px;right:18px;font-size:.62rem;color:rgba(201,168,76,.5);letter-spacing:2px;text-transform:uppercase;}
+.hcard-ico{font-size:1.8rem;margin-bottom:18px;display:block;}
+.hcard h3{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:#fff;margin-bottom:10px;}
+.hcard p{font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.8;}
+
+/* FAMILY TREE */
+#tree{background:var(--g2);padding:110px 0;}
+.tree-wrap{max-width:1400px;margin:0 auto;padding:0 40px;}
+.tree-hdr{text-align:center;margin-bottom:60px;}
+.tree-hdr .mag-title{color:#fff;}
+.tree-scroll{overflow-x:auto;padding-bottom:30px;}
+.tc{min-width:1100px;padding:10px 60px 40px;display:flex;flex-direction:column;align-items:center;}
+.fc{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);border-radius:6px;padding:16px 14px;text-align:center;min-width:118px;cursor:pointer;transition:all .3s;position:relative;}
+.fc:hover{background:rgba(201,168,76,.1);border-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.3);}
+.fc img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 8px;background:#1a3020;}
+.fc .fn{font-family:'Libre Baskerville',serif;font-size:.85rem;color:#fff;margin-bottom:3px;}
+.fc .fr{font-size:.62rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;}
+.fc.me{border-color:var(--gold2);background:rgba(201,168,76,.15);}
+.fc.me .fn{color:var(--gold2);}
+.emo{font-size:1.6rem;display:block;margin:0 auto 8px;}
+.cv{width:2px;height:32px;background:linear-gradient(180deg,var(--gold),rgba(201,168,76,.2));margin:0 auto;}
+.ch{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:100%;max-width:700px;margin:0 auto;}
+.row{display:flex;justify-content:center;gap:18px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;align-items:center;}
+.ht{color:var(--gold);font-size:.9rem;opacity:.6;align-self:center;}
+.mo{display:none;position:fixed;inset:0;z-index:3000;background:rgba(10,34,24,.88);backdrop-filter:blur(8px);justify-content:center;align-items:center;}
+.mo.on{display:flex;}
+.mb{background:var(--ivory);border-radius:6px;max-width:380px;width:92%;overflow:hidden;animation:pop .3s ease;}
+@keyframes pop{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+.mt{background:var(--g1);padding:36px;text-align:center;position:relative;}
+.mt .mi{font-size:2.8rem;display:block;margin-bottom:10px;}
+.mt h2{font-family:'Libre Baskerville',serif;font-size:1.6rem;color:#fff;margin-bottom:4px;}
+.mt .mr{font-size:.68rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.mc-btn{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;line-height:1;}
+.mbd{padding:28px 36px;}
+.mbd p{font-size:.9rem;color:#445;line-height:1.8;}
+
+/* FESTIVALS */
+#festivals{background:var(--ivory);padding:110px 0;}
+.fest-wrap{max-width:1200px;margin:0 auto;padding:0 60px;}
+.fest-hdr{margin-bottom:60px;}
+.fest-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.ftile{padding:50px 44px;position:relative;overflow:hidden;transition:all .3s;}
+.ftile:nth-child(odd){background:var(--g1);}
+.ftile:nth-child(even){background:var(--g2);}
+.ftile:hover{background:var(--g3);}
+.ftile::after{content:attr(data-m);position:absolute;bottom:18px;right:22px;font-size:.62rem;color:rgba(201,168,76,.4);letter-spacing:2px;text-transform:uppercase;}
+.ftile .fie{font-size:2rem;margin-bottom:18px;display:block;}
+.ftile .fl{width:28px;height:1px;background:var(--gold);margin-bottom:14px;}
+.ftile h3{font-family:'Libre Baskerville',serif;font-size:1.35rem;color:#fff;margin-bottom:10px;}
+.ftile p{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.8;}
+
+/* FOOD */
+#food{background:var(--paper);padding:110px 0;}
+.food-wrap{max-width:1200px;margin:0 auto;padding:0 60px;}
+.food-hdr{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px;}
+.food-quote{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-style:italic;color:var(--g3);line-height:1.6;}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.fdc{background:#fff;border-radius:6px;padding:32px 24px;border-bottom:3px solid transparent;transition:all .3s;box-shadow:0 2px 10px rgba(30,92,47,.05);}
+.fdc:hover{border-bottom-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,92,47,.1);}
+.fdc .fe{font-size:2.4rem;margin-bottom:14px;display:block;}
+.fdc h3{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--g1);margin-bottom:8px;}
+.fdc p{font-size:.8rem;color:#778;line-height:1.7;}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--g1);padding:110px 0;}
+.ach-wrap{max-width:1200px;margin:0 auto;padding:0 60px;}
+.ach-hdr{margin-bottom:60px;}
+.ach-hdr .mag-title{color:#fff;}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;}
+.bi{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.12);border-radius:6px;padding:36px 30px;transition:all .3s;position:relative;overflow:hidden;}
+.bi:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.06);}
+.bi.w2{grid-column:span 6;}
+.bi.w3{grid-column:span 4;}
+.bi.w4{grid-column:span 8;}
+.bi.w5{grid-column:span 12;}
+.bi .bn{font-family:'Libre Baskerville',serif;font-size:4rem;font-weight:400;color:rgba(201,168,76,.07);position:absolute;top:6px;right:16px;line-height:1;}
+.bi .bi-ico{font-size:1.8rem;margin-bottom:14px;display:block;}
+.bi h3{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--gold2);margin-bottom:8px;}
+.bi p{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.8;}
+.bi.star{background:linear-gradient(135deg,rgba(30,92,47,.4),rgba(10,34,24,.8));border-color:rgba(201,168,76,.3);}
+
+/* FOOTER */
+footer{background:var(--g1);border-top:2px solid var(--gold);padding:80px 60px 36px;}
+.ft-inner{max-width:1200px;margin:0 auto;}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(201,168,76,.12);margin-bottom:36px;}
+.ft-brand{font-family:'Libre Baskerville',serif;font-size:2.2rem;color:#fff;margin-bottom:10px;}
+.ft-brand b{color:var(--gold2);font-style:italic;}
+.ft-tag{color:rgba(255,255,255,.35);font-size:.83rem;line-height:1.7;}
+.ft-col h4{font-size:.68rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.ft-col a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.85rem;transition:color .3s;}
+.ft-col a:hover{color:#fff;}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;}
+.ft-copy{color:rgba(255,255,255,.25);font-size:.75rem;}
+
+@media(max-width:900px){
+  nav{padding:14px 24px;}nav.s{padding:10px 24px;}
+  .hero-body{padding:120px 28px 60px;}
+  .about-wrap,.hist-wrap,.fest-wrap,.food-wrap,.ach-wrap,.tree-wrap{padding:0 24px;}
+  .mag-header{grid-template-columns:1fr;gap:32px;}.mag-col-div{display:none;}
+  .hist-cards,.fest-grid,.food-grid{grid-template-columns:1fr;}
+  .bento .bi{grid-column:span 12!important;}
+  .food-hdr{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr;gap:32px;}
+  footer{padding:50px 24px 28px;}
+  .nr{display:none;}
+  .hist-top{flex-direction:column;gap:20px;}.hist-quote{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<nav id="nav">
+  <a href="#hero" class="nl">Sat<em>bhai</em></a>
+  <ul class="nr">
+    <li><a href="#about">About</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#tree">Family</a></li>
+    <li><a href="#festivals">Festivals</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-deva">सातभाई</div>
+  <div class="hero-body">
+    <div class="h-chip"><span></span>Hindu Komti · Parbhani · Maharashtra</div>
+    <h1 class="h-title">सातभाई<b>Satbhai</b></h1>
+    <p class="h-sub">Seven Brothers · Seven Bonds · One Legacy</p>
+    <div class="h-rule"></div>
+    <p class="h-desc">From the historic land of Parbhani in Marathwada, the Satbhai family carries a name meaning "Seven Brothers" — a symbol of unity, trade, and unbreakable bonds passed through generations.</p>
+    <div class="h-btns">
+      <a href="#about" class="btn-solid">Our Story</a>
+      <a href="#tree" class="btn-ghost">Family Tree</a>
+    </div>
+    <div class="h-scroll"><div class="h-scroll-bar"></div>Scroll</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-wrap">
+    <div class="mag-header">
+      <div>
+        <div class="tag">Who We Are</div>
+        <h2 class="mag-title">The <em>Satbhai</em><br>Family</h2>
+        <div class="gold-bar"></div>
+        <p class="prose">We are the <strong>Satbhai family</strong> from <strong>Parbhani, Maharashtra</strong> — proudly belonging to the <strong>Hindu Komti</strong> community. Our surname literally means <em>Saat Bhai</em> (Seven Brothers), born from a legacy of brotherhood and collective strength.</p>
+        <br>
+        <p class="prose">The Hindu Komti community has a rich tradition as skilled traders and merchants across Maharashtra. Rooted in business integrity and community service, Komti families have contributed deeply to the economic and social life of Marathwada for generations.</p>
+      </div>
+      <div class="mag-col-div"></div>
+      <div>
+        <div class="scard">
+          <h3>सातभाई</h3>
+          <p>A rare Maharashtrian surname meaning "Seven Brothers" — predominantly found in Maharashtra with strong Hindu Komti trading community roots in the Marathwada region.</p>
+          <div class="stat2">
+            <div class="sb"><div class="n">87%</div><div class="l">In Maharashtra</div></div>
+            <div class="sb"><div class="n">13%</div><div class="l">In Gujarat</div></div>
+            <div class="sb"><div class="n">Parbhani</div><div class="l">Origin District</div></div>
+            <div class="sb"><div class="n">Komti</div><div class="l">Community</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mag-col-div"></div>
+      <div>
+        <div class="tag">Our Values</div>
+        <h2 class="mag-title" style="font-size:1.6rem">What We<br><em>Stand For</em></h2>
+        <div class="gold-bar"></div>
+        <div class="vlist">
+          <div class="vi"><div class="vi-ico">🤝</div><div><h4>Brotherhood & Unity</h4><p>Seven brothers — one name. Togetherness is woven into our very identity.</p></div></div>
+          <div class="vi"><div class="vi-ico">💼</div><div><h4>Business & Trade</h4><p>Komti roots mean a tradition of commerce, integrity and entrepreneurial spirit.</p></div></div>
+          <div class="vi"><div class="vi-ico">🙏</div><div><h4>Respect for Elders</h4><p>Every elder carries the wisdom of the family — their blessings guide us always.</p></div></div>
+          <div class="vi"><div class="vi-ico">📚</div><div><h4>Education & Growth</h4><p>Learning and self-improvement are non-negotiable values in our household.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="hist-wrap">
+    <div class="hist-top">
+      <div>
+        <div class="tag">Our Roots</div>
+        <h2 class="mag-title">History &amp; <em>Heritage</em></h2>
+        <div class="gold-bar"></div>
+      </div>
+      <p class="hist-quote">"The name Satbhai carries the weight of seven brothers — and the strength of every generation that followed them."</p>
+    </div>
+    <div class="hist-cards">
+      <div class="hcard" data-era="Origin">
+        <span class="hcard-era">Origin</span>
+        <span class="hcard-ico">🌿</span>
+        <h3>The Name "Satbhai"</h3>
+        <p>Satbhai (सातभाई) means "Seven Brothers" in Marathi. The name traces back to a clan of seven brothers whose extraordinary unity and collective strength became legendary — so much so that their descendants proudly carried this as their surname across generations.</p>
+      </div>
+      <div class="hcard" data-era="Community">
+        <span class="hcard-era">Community</span>
+        <span class="hcard-ico">💼</span>
+        <h3>Hindu Komti Heritage</h3>
+        <p>The Satbhai family belongs to the Hindu Komti community — one of Maharashtra's most respected merchant and trading communities. Historically known for running grain, cotton, and general merchandise businesses, Komti families built the commercial backbone of towns like Parbhani across Marathwada.</p>
+      </div>
+      <div class="hcard" data-era="Parbhani">
+        <span class="hcard-era">Hometown</span>
+        <span class="hcard-ico">🏙️</span>
+        <h3>Parbhani — Our Hometown</h3>
+        <p>Parbhani is a historic city in the Marathwada region of Maharashtra, known for the famous Yellamma Devi temple and a rich cultural heritage. It has long been a centre of trade and agriculture — the perfect home for a Komti family with deep business traditions like the Satbhais.</p>
+      </div>
+      <div class="hcard" data-era="Agriculture">
+        <span class="hcard-era">Legacy</span>
+        <span class="hcard-ico">🌾</span>
+        <h3>Cotton & Grain Tradition</h3>
+        <p>Marathwada is one of India's most important cotton-growing regions. The Satbhai family's involvement in cotton and grain retail is deeply tied to the land — generations of understanding crops, markets, and communities have made this a defining family tradition.</p>
+      </div>
+      <div class="hcard" data-era="Trade">
+        <span class="hcard-era">Spread</span>
+        <span class="hcard-ico">🗺️</span>
+        <h3>Trade Routes & Spread</h3>
+        <p>The Komti community's trade history explains why the Satbhai name has spread to Gujarat — following ancient trade routes connecting Marathwada to Gujarat's ports and markets. Commerce carried the name far from its Parbhani homeland.</p>
+      </div>
+      <div class="hcard" data-era="Today">
+        <span class="hcard-era">Today</span>
+        <span class="hcard-ico">🚀</span>
+        <h3>The Modern Generation</h3>
+        <p>From grain markets to engineering colleges, from cotton trade to crane design — the Satbhai family has evolved with every generation. Today, it stands at the crossroads of tradition and modernity, carrying ancient values into a new world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tree">
+  <div class="tree-wrap">
+    <div class="tree-hdr">
+      <div class="tag" style="justify-content:center;color:var(--gold)">Our People</div>
+      <h2 class="mag-title">Family <em style="color:var(--gold2)">Tree</em></h2>
+      <p style="color:rgba(255,255,255,.3);font-size:.85rem;margin-top:8px;">Click any card to learn more · Scroll right on small screens</p>
+    </div>
+    <div class="tree-scroll">
+      <div class="tc">
+
+        <!-- GREAT GRANDPARENTS -->
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="fc" onclick="om('👴','Great Grandfather','Family Patriarch','The wise and respected head of the Satbhai family. He established the foundation of our family values and led the family with strength, wisdom, and a deep commitment to the Hindu Komti community\'s trading traditions.')">
+              <img src="great grandfather.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👴</span>
+              <div class="fn">Great Grandfather</div><div class="fr">Patriarch</div>
+            </div>
+            <span class="ht">♥</span>
+            <div class="fc" onclick="om('👵','Great Grandmother','Family Matriarch','The heart of the Satbhai home — kind, nurturing, and the keeper of family traditions, recipes, and the warmth that brought everyone together across generations.')">
+              <img src="great grandmother.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👵</span>
+              <div class="fn">Great Grandmother</div><div class="fr">Matriarch</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv"></div>
+        <div class="ch" style="max-width:820px;"></div>
+
+        <!-- GRANDFATHER GENERATION: Brother1 · Grandfather+Wife · Brother2 -->
+        <div class="row" style="gap:24px;align-items:flex-start;">
+          <div class="col">
+            <div class="cv"></div>
+            <div class="fc" onclick="om('👴','Grandfather\'s Brother 1','Family Elder','A respected elder brother of grandfather — a pillar of the Satbhai family who embodied the spirit of the seven brothers and the Komti community\'s values of honesty and togetherness.')">
+              <img src="grandfather brother 1.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👴</span>
+              <div class="fn">Grandfather's<br>Brother 1</div><div class="fr">Family Elder</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cv"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="fc" onclick="om('👨‍🌾','Grandfather','Head of Family','The respected head of the Satbhai household. A community man who kept the family deeply rooted in the traditions of Parbhani and the Hindu Komti community\'s values of hard work and integrity.')">
+                <img src="grandfather.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👨‍🌾</span>
+                <div class="fn">Grandfather</div><div class="fr">Head of Family</div>
+              </div>
+              <span class="ht">♥</span>
+              <div class="fc" onclick="om('👵','Grandmother','Homemaker','A loving and devoted grandmother who managed the home with grace and warmth, keeping the family grounded in its cultural and spiritual traditions of Parbhani.')">
+                <img src="grandmother.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👵</span>
+                <div class="fn">Grandmother</div><div class="fr">Homemaker</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cv"></div>
+            <div class="fc" onclick="om('👴','Grandfather\'s Brother 2','Family Elder','Another respected elder brother of grandfather. He carried the spirit of the Satbhai name — seven brothers, one legacy — and was a beloved and important figure in the extended family.')">
+              <img src="grandfather brother.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👴</span>
+              <div class="fn">Grandfather's<br>Brother 2</div><div class="fr">Family Elder</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv"></div>
+        <div class="ch" style="max-width:500px;"></div>
+
+        <!-- PARENTS GENERATION: Father+Mother | Uncle+Aunt -->
+        <div class="row" style="gap:40px;align-items:flex-start;">
+          <div class="col">
+            <div class="cv"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="fc" onclick="om('🌾','Father','Cotton & Grain Retailer','Runs the family business of cotton and grain retail in Parbhani — a proud continuation of the Hindu Komti community\'s centuries-old trading heritage. His business sustains the family and serves the wider community.')">
+                <img src="father.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">🌾</span>
+                <div class="fn">Father</div><div class="fr">Cotton & Grain Retailer</div>
+              </div>
+              <span class="ht">♥</span>
+              <div class="fc" onclick="om('👩','Mother','Homemaker','A devoted homemaker who manages the household with warmth, love, and great dedication. Her presence is the heart of the Satbhai home in Parbhani.')">
+                <img src="mother.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👩</span>
+                <div class="fn">Mother</div><div class="fr">Homemaker</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cv"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="fc" onclick="om('🛒','Uncle','Grocery Store Owner','Owns and runs a grocery store — continuing the family\'s strong tradition of retail and community business. His store is a trusted pillar of the local community in Parbhani.')">
+                <img src="uncle.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">🛒</span>
+                <div class="fn">Uncle</div><div class="fr">Grocery Store Owner</div>
+              </div>
+              <span class="ht">♥</span>
+              <div class="fc" onclick="om('👩','Aunt','Homemaker','A caring homemaker who manages the household with love and supports the family with grace and complete dedication to her family\'s wellbeing.')">
+                <img src="aunt.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👩</span>
+                <div class="fn">Aunt</div><div class="fr">Homemaker</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv"></div>
+        <div class="ch" style="max-width:600px;"></div>
+
+        <!-- CHILDREN: Him+Sister (Father's) | Girl+Boy (Uncle's) -->
+        <div class="row" style="gap:40px;align-items:flex-start;">
+          <!-- Father's children -->
+          <div class="col">
+            <div class="cv"></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="col">
+                <div class="fc me" onclick="om('🎓','Him','Engineering Student','A First Year Engineering student at MIT Academy of Engineering, Alandi, Pune. Passionate about technology, carrying forward the Satbhai family\'s spirit of hard work and ambition into the modern world.')">
+                  <img src="me.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">🎓</span>
+                  <div class="fn" style="color:var(--gold2)">Me</div><div class="fr">Engg. Student</div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="fc" onclick="om('⚙️','Sister','Crane Part Designer · Mukund Bajaj','Works as a Crane Part Designer at Mukund Bajaj — a highly skilled mechanical engineering role. She is the trailblazer of the Satbhai family, breaking new ground in industrial design and manufacturing, and a true source of family pride.')">
+                  <img src="sister.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">⚙️</span>
+                  <div class="fn">Sister</div><div class="fr">Crane Part Designer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Uncle's children -->
+          <div class="col">
+            <div class="cv"></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="col">
+                <div class="fc" onclick="om('👧','Cousin (Girl)','Uncle\'s Daughter','Daughter of Uncle and Aunt — a loved and important member of the extended Satbhai family, growing up with the family\'s strong values of unity and hard work.')">
+                  <img src="cousin.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👧</span>
+                  <div class="fn">Cousin (Girl)</div><div class="fr">Uncle's Daughter</div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="fc" onclick="om('👦','Cousin (Boy)','Uncle\'s Son','Son of Uncle and Aunt — a young member of the Satbhai family carrying forward the family\'s values and the proud trading traditions of the Hindu Komti community.')">
+                  <img src="cousin1.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo" style="display:none">👦</span>
+                  <div class="fn">Cousin (Boy)</div><div class="fr">Uncle's Son</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="if(event.target===this)cm()">
+  <div class="mb">
+    <div class="mt">
+      <button class="mc-btn" onclick="cm()">×</button>
+      <span class="mi" id="mI"></span>
+      <h2 id="mN"></h2>
+      <div class="mr" id="mR"></div>
+    </div>
+    <div class="mbd"><p id="mD"></p></div>
+  </div>
+</div>
+
+<section id="festivals">
+  <div class="fest-wrap">
+    <div class="fest-hdr">
+      <div class="tag">Celebrations</div>
+      <h2 class="mag-title">Festivals We <em>Celebrate</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="fest-grid">
+      <div class="ftile" data-m="Oct / Nov"><span class="fie">🪔</span><div class="fl"></div><h3>Diwali</h3><p>The Festival of Lights. Our home glows with diyas, rangoli fills the courtyard, and the whole family gathers for Lakshmi puja, sweets, and fireworks — a night of joy and gratitude.</p></div>
+      <div class="ftile" data-m="Aug / Sep"><span class="fie">🐘</span><div class="fl"></div><h3>Ganesh Chaturthi</h3><p>Maharashtra's grandest festival. Ganpati Bappa fills the home with devotion — with aarti, modak, and the grand community immersion procession that unites every family in the neighbourhood.</p></div>
+      <div class="ftile" data-m="Mar / Apr"><span class="fie">🎊</span><div class="fl"></div><h3>Gudi Padwa</h3><p>The Maharashtrian New Year. The Gudi raised at sunrise, neem-jaggery prasad shared, prayers offered — the family begins the new year together with elder blessings and new beginnings.</p></div>
+      <div class="ftile" data-m="March"><span class="fie">🌈</span><div class="fl"></div><h3>Holi</h3><p>The Festival of Colors! Holika Dahan the night before, then a riot of color and laughter — a tradition that brings every age together in pure, unfiltered celebration.</p></div>
+      <div class="ftile" data-m="Sep / Oct"><span class="fie">⚔️</span><div class="fl"></div><h3>Navratri & Dussehra</h3><p>Nine nights of Goddess worship followed by Dussehra. Puja each evening, Shami puja on the final day — a tradition with deep significance in Maharashtrian culture.</p></div>
+      <div class="ftile" data-m="Jan 14"><span class="fie">🪁</span><div class="fl"></div><h3>Makar Sankranti</h3><p>Kites fill the Parbhani sky! We exchange tilgul sweets with "Tilgul ghya, god god bola" — a uniquely Maharashtrian tradition of sweetness and goodwill for the new harvest season.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <div class="food-wrap">
+    <div class="food-hdr">
+      <div>
+        <div class="tag">Our Kitchen</div>
+        <h2 class="mag-title">Traditional <em>Food</em></h2>
+        <div class="gold-bar"></div>
+        <p class="prose">Every dish in the Satbhai household carries the memory of Parbhani's kitchens, grandmother's hands, and generations of love passed down through flavour and tradition.</p>
+      </div>
+      <div class="food-quote">"Food is the thread that stitches every memory of family together."</div>
+    </div>
+    <div class="food-grid">
+      <div class="fdc"><span class="fe">🫓</span><h3>Puran Poli</h3><p>Sweet flatbread stuffed with chana dal and jaggery, spiced with cardamom. The taste of every festival — made with care and eaten with pure joy in the Satbhai home.</p></div>
+      <div class="fdc"><span class="fe">🍽️</span><h3>Bhakri & Pithla</h3><p>Thick jowar flatbread with savory chickpea flour curry — the everyday soul food of Maharashtra. Simple, honest, and deeply satisfying after a long day's work.</p></div>
+      <div class="fdc"><span class="fe">🍛</span><h3>Varan Bhaat</h3><p>Soft toor dal over white rice with a generous drizzle of ghee — the ultimate comfort food. The taste of home, warmth, and Parbhani on any difficult day.</p></div>
+      <div class="fdc"><span class="fe">🍡</span><h3>Modak</h3><p>Steamed rice dumplings filled with coconut and jaggery — Lord Ganesha's favourite sweet. Every Ganesh Chaturthi, the kitchen fills with their irresistible sweet aroma.</p></div>
+      <div class="fdc"><span class="fe">🥘</span><h3>Sabudana Khichdi</h3><p>Sago pearls with peanuts and green chilli — the beloved fasting food during Navratri. Light, crunchy, and uniquely Maharashtrian in every bite.</p></div>
+      <div class="fdc"><span class="fe">☕</span><h3>Kanda Poha</h3><p>Flattened rice with onions, mustard seeds, turmeric, and lemon. The morning aroma of Kanda Poha in Parbhani means warmth, family, and the start of a good day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="ach-wrap">
+    <div class="ach-hdr">
+      <div class="tag" style="color:var(--gold)">Our Pride</div>
+      <h2 class="mag-title">Achievements &amp; <em style="color:var(--gold2)">Proud Moments</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="bento">
+      <div class="bi w4 star">
+        <span class="bi-ico">🌾</span><div class="bn">01</div>
+        <h3>Cotton & Grain Business — A Family Legacy</h3>
+        <p>Father runs a thriving cotton and grain retail business in Parbhani — a proud continuation of the Hindu Komti community's centuries-old trading heritage. His business sustains the family and serves the wider community, carrying forward a tradition rooted in integrity, trust, and hard work.</p>
+      </div>
+      <div class="bi w2">
+        <span class="bi-ico">🛒</span><div class="bn">02</div>
+        <h3>Grocery Store Entrepreneurship</h3>
+        <p>Uncle owns and operates a grocery store — a trusted pillar of the local neighbourhood. A testament to the Satbhai family's entrepreneurial spirit and commitment to serving the community.</p>
+      </div>
+      <div class="bi w2 star">
+        <span class="bi-ico">⚙️</span><div class="bn">03</div>
+        <h3>Sister — Crane Part Designer, Mukund Bajaj</h3>
+        <p>The greatest pride of the Satbhai family — sister works as a Crane Part Designer at Mukund Bajaj. In a highly technical and male-dominated field, she has carved out a remarkable career in mechanical design and industrial engineering. A true trailblazer.</p>
+      </div>
+      <div class="bi w3">
+        <span class="bi-ico">🎓</span><div class="bn">04</div>
+        <h3>Engineering Aspirations</h3>
+        <p>Pursuing First Year Engineering at MIT Academy of Engineering, Alandi, Pune — the next chapter in the Satbhai family's journey from traditional trade to modern technology.</p>
+      </div>
+      <div class="bi w3">
+        <span class="bi-ico">🏡</span><div class="bn">05</div>
+        <h3>The Pillars of the Home</h3>
+        <p>The women of the Satbhai family — mother and aunt — are the backbone of the household. Their dedication, warmth, and management of family life are achievements that silently hold everything together.</p>
+      </div>
+      <div class="bi w3">
+        <span class="bi-ico">🎭</span><div class="bn">06</div>
+        <h3>Cultural Participation</h3>
+        <p>Active in Parbhani's community events, festivals, and social gatherings — keeping the Maharashtrian Komti spirit alive and vibrant in every celebration and tradition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <div class="ft-brand">Sat<b>bhai</b></div>
+        <p class="ft-tag">The Satbhai family — rooted in the brotherhood of seven, built on the trading legacy of the Hindu Komti community, and proud of Parbhani, Marathwada, Maharashtra.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#about">About the Family</a></li>
+          <li><a href="#history">History & Heritage</a></li>
+          <li><a href="#tree">Family Tree</a></li>
+          <li><a href="#festivals">Festivals</a></li>
+          <li><a href="#food">Traditional Food</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Identity</h4>
+        <ul>
+          <li><a href="#">Hindu · Komti Community</a></li>
+          <li><a href="#">Parbhani, Marathwada</a></li>
+          <li><a href="#">Maharashtra, India</a></li>
+          <li><a href="#">Since Generations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p class="ft-copy">© 2026 Satbhai Family · Creative Technologies Lab Activity · MIT Academy of Engineering, Alandi, Pune</p>
+      <p class="ft-copy">Hindu Komti · Parbhani · Maharashtra</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  document.addEventListener('mousemove',e=>{
+    cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+    setTimeout(()=>{curR.style.left=e.clientX+'px';curR.style.top=e.clientY+'px';},80);
+  });
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').classList.toggle('s',scrollY>60);
+  });
+  function om(icon,name,role,desc){
+    document.getElementById('mI').textContent=icon;
+    document.getElementById('mN').textContent=name;
+    document.getElementById('mR').textContent=role;
+    document.getElementById('mD').textContent=desc;
+    document.getElementById('mo').classList.add('on');
+  }
+  function cm(){document.getElementById('mo').classList.remove('on');}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cm();});
+</script>
+</body>
+</html>
